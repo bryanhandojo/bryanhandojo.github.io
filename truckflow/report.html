@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TruckFlow Report | Bryan Handojo</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">Bryan Handojo</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html#projects">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Case Study</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="report.html">Report</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-dark ms-lg-3" href="https://github.com/bryanhandojo/TruckFlow" target="_blank">GitHub</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-9">
+          <p class="eyebrow mb-2">Technical Report</p>
+          <h1 class="display-5 fw-bold mb-3">
+            TruckFlow: Logistics Dispatch & Decision Support Platform
+          </h1>
+          <p class="lead text-muted mb-4">
+            A concise implementation report covering the application structure, user roles, logistics workflows, database-backed features, recommendation logic, and limitations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">1. Executive Summary</p>
+            <h2 class="fw-bold">Purpose</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <p class="text-muted">
+              TruckFlow is a full-stack logistics management web application built as a CS50x final project. It supports customer order creation, boss-level dispatch management, driver delivery updates, truck management, GPS location submission, notifications, and status tracking.
+            </p>
+
+            <p class="text-muted mb-0">
+              The system is designed as a prototype for logistics workflow coordination and dispatch decision support. It is not a production-grade transportation management system.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">2. User Roles</p>
+            <h2 class="fw-bold">Access Structure</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle bg-white">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Main Capabilities</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Boss</td>
+                    <td>View dashboard metrics, manage trucks, manage drivers, assign pending orders, view active orders, receive notifications, and review driver GPS locations.</td>
+                  </tr>
+                  <tr>
+                    <td>Customer</td>
+                    <td>Create delivery orders and view their own order records.</td>
+                  </tr>
+                  <tr>
+                    <td>Driver</td>
+                    <td>View assigned orders, update delivery status, submit GPS location, mark availability, and receive notifications.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-muted mb-0">
+              Access is controlled through login sessions and role-specific route protection.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">3. Application Flow</p>
+            <h2 class="fw-bold">Main Workflow</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <p class="text-muted">
+              The application follows a basic logistics dispatch lifecycle from customer order creation to driver delivery updates.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="card project-card h-100">
+                  <div class="card-body">
+                    <span class="project-number mb-2 d-block">01</span>
+                    <h3 class="h6 fw-bold">Customer Creates Delivery Order</h3>
+                    <p class="text-muted mb-0">
+                      A customer submits pickup address, drop-off address, cargo details, truck type requirement, timing, deadline, and priority.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card project-card h-100">
+                  <div class="card-body">
+                    <span class="project-number mb-2 d-block">02</span>
+                    <h3 class="h6 fw-bold">Boss Reviews Pending Orders</h3>
+                    <p class="text-muted mb-0">
+                      The boss dashboard shows pending orders, active orders, available drivers, available trucks, notifications, and latest driver locations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card project-card h-100">
+                  <div class="card-body">
+                    <span class="project-number mb-2 d-block">03</span>
+                    <h3 class="h6 fw-bold">Boss Assigns Driver and Truck</h3>
+                    <p class="text-muted mb-0">
+                      The boss selects an available driver and truck. The app checks availability, truck type compatibility, creates the assignment, updates order/driver/truck status, and notifies the driver.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card project-card h-100">
+                  <div class="card-body">
+                    <span class="project-number mb-2 d-block">04</span>
+                    <h3 class="h6 fw-bold">Driver Updates Delivery Progress</h3>
+                    <p class="text-muted mb-0">
+                      The driver moves the order through assigned, accepted, at pickup, loaded, in transit, and delivered statuses. Updates are logged and boss users are notified.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="card project-card h-100">
+                  <div class="card-body">
+                    <span class="project-number mb-2 d-block">05</span>
+                    <h3 class="h6 fw-bold">Driver Updates Availability and Location</h3>
+                    <p class="text-muted mb-0">
+                      Drivers can submit GPS coordinates and mark themselves available, unavailable, or ready for the next order, supporting later dispatch decisions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-muted mt-4 mb-0">
+              This flow represents the implemented prototype workflow. It does not include route optimization, live map routing, or production-scale fleet management.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">4. Database-Backed Features</p>
+            <h2 class="fw-bold">Data Model</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <p class="text-muted">
+              TruckFlow uses SQLite through CS50's SQL library. The application logic references tables for users, customers, drivers, trucks, orders, assignments, locations, notifications, and status logs.
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle bg-white">
+                <thead>
+                  <tr>
+                    <th>Data Area</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Users</td>
+                    <td>Stores login identity, password hash, and role.</td>
+                  </tr>
+                  <tr>
+                    <td>Customers / Drivers</td>
+                    <td>Stores role-specific profile information.</td>
+                  </tr>
+                  <tr>
+                    <td>Orders</td>
+                    <td>Stores delivery order details, priority, deadline, and current status.</td>
+                  </tr>
+                  <tr>
+                    <td>Trucks</td>
+                    <td>Stores truck type, capacity, plate number, and availability status.</td>
+                  </tr>
+                  <tr>
+                    <td>Assignments</td>
+                    <td>Connects orders with selected drivers and trucks.</td>
+                  </tr>
+                  <tr>
+                    <td>Locations</td>
+                    <td>Stores driver GPS coordinates submitted through the app.</td>
+                  </tr>
+                  <tr>
+                    <td>Notifications / Status Logs</td>
+                    <td>Tracks operational updates and delivery status changes.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">5. Dispatch Decision Support</p>
+            <h2 class="fw-bold">Driver Recommendation Logic</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <p class="text-muted">
+              The driver recommendation function scores drivers who are available or ready for the next order. The score is based on readiness status, GPS availability, assignment workload, and truck assignment flexibility.
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>How It Supports Dispatch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Readiness status</td>
+                    <td>Drivers marked ready for the next order or available receive priority.</td>
+                  </tr>
+                  <tr>
+                    <td>Order urgency</td>
+                    <td>Urgent orders give higher priority to ready drivers.</td>
+                  </tr>
+                  <tr>
+                    <td>GPS availability</td>
+                    <td>Drivers with latest location data receive an additional score.</td>
+                  </tr>
+                  <tr>
+                    <td>Workload</td>
+                    <td>Drivers with fewer assignments receive higher scores.</td>
+                  </tr>
+                  <tr>
+                    <td>Truck assignment flexibility</td>
+                    <td>Drivers without a current truck assignment receive an additional score.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-muted mb-0">
+              This recommendation system is rule-based and explainable. It is not an optimization model or machine learning model.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">6. Technical Implementation</p>
+            <h2 class="fw-bold">Main Components</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <ul class="text-muted mb-0">
+              <li>Flask routes manage registration, login, logout, dashboards, order creation, truck management, driver management, assignment, delivery updates, GPS updates, and notification actions.</li>
+              <li>Session-based authentication controls logged-in access.</li>
+              <li>Role decorators restrict boss, customer, and driver pages.</li>
+              <li>SQLite stores operational data and workflow state.</li>
+              <li>JSON response handling is used for GPS location updates.</li>
+              <li>Status transition helpers control the driver delivery lifecycle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">7. Current Limitations</p>
+            <h2 class="fw-bold">Interpretation Boundaries</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <ul class="text-muted mb-0">
+              <li>The application is a CS50x project prototype, not a production transportation management system.</li>
+              <li>The driver recommendation logic is rule-based and does not calculate real routing distance or travel time.</li>
+              <li>GPS submission records driver coordinates but does not implement full route optimization.</li>
+              <li>SQLite is suitable for a small prototype but would need replacement or redesign for production-scale use.</li>
+              <li>The app requires proper deployment configuration before it can be treated as a stable live web service.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">8. Future Improvements</p>
+            <h2 class="fw-bold">Next Development Steps</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <ul class="text-muted mb-0">
+              <li>Deploy the application with demo data and demo accounts.</li>
+              <li>Add route-distance and estimated-time logic for better dispatch decisions.</li>
+              <li>Add stronger admin controls for editing users, drivers, trucks, and orders.</li>
+              <li>Add more robust validation and error handling for production-like use.</li>
+              <li>Move from local SQLite to a cloud-hosted database for deployment reliability.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-lg-7">
+          <h2 class="h4 fw-bold mb-1">TruckFlow Report</h2>
+          <p class="text-muted mb-0">
+            Detailed explanation of the implemented prototype and its current limitations.
+          </p>
+        </div>
+
+        <div class="col-lg-5 text-lg-end">
+          <a href="../index.html#projects" class="btn btn-outline-dark btn-sm">Projects</a>
+          <a href="index.html" class="btn btn-outline-dark btn-sm">Case Study</a>
+          <a href="https://github.com/bryanhandojo/TruckFlow" target="_blank" class="btn btn-dark btn-sm">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+</body>
+</html>

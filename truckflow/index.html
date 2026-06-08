@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TruckFlow Case Study | Bryan Handojo</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">Bryan Handojo</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html#projects">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Case Study</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="report.html">Report</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-dark ms-lg-3" href="https://github.com/bryanhandojo/TruckFlow" target="_blank">GitHub</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-9">
+          <p class="eyebrow mb-2">CS50x Final Project · Logistics · Decision Support</p>
+          <h1 class="display-5 fw-bold mb-3">
+            TruckFlow | Logistics Dispatch & Decision Support Platform
+          </h1>
+          <p class="lead text-muted mb-4">
+            A full-stack logistics management platform for order creation, driver and truck assignment, delivery lifecycle tracking, GPS location updates, notifications, and rule-based dispatch support.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="report.html" class="btn btn-dark btn-lg">Read Technical Report</a>
+            <a href="https://github.com/bryanhandojo/TruckFlow" target="_blank" class="btn btn-outline-dark btn-lg">View GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">Background</p>
+            <h2 class="fw-bold">Why This Project Exists</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <p class="text-muted">
+              Trucking operations involve several connected decisions: customers create orders, managers assign drivers and trucks, drivers update delivery progress, and dispatchers need visibility over order status and resource availability.
+            </p>
+
+            <p class="text-muted mb-0">
+              TruckFlow was built as a CS50x final project to centralize these workflows into a single web application and demonstrate how software can support logistics coordination and dispatch decision-making.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">About</p>
+            <h2 class="fw-bold">What TruckFlow Does</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <p class="text-muted">
+              TruckFlow is a Flask and SQLite web application with role-based access for bosses, customers, and drivers. The system supports registration, login, order creation, truck management, driver management, order assignment, delivery status updates, GPS location submission, and notifications.
+            </p>
+
+            <p class="text-muted">
+              The project includes a rule-based driver recommendation function that scores available drivers using readiness status, GPS availability, workload, and truck assignment flexibility.
+            </p>
+
+            <div class="mt-3">
+              <span class="tag">Flask</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">CS50x</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="eyebrow mb-2">My Role</p>
+            <h2 class="fw-bold">Responsibilities</h2>
+          </div>
+
+          <div class="col-lg-8">
+            <ul class="text-muted mb-0">
+              <li>Designed the application workflow for customers, drivers, and boss users.</li>
+              <li>Implemented role-based authentication and page access controls.</li>
+              <li>Built order creation, driver and truck management, assignment, and delivery tracking features.</li>
+              <li>Implemented notification and status-log workflows for order updates.</li>
+              <li>Engineered a rule-based driver recommendation algorithm using readiness, workload, GPS availability, and truck assignment information.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="section-heading mb-5">
+          <p class="eyebrow mb-2">Project Snapshot</p>
+          <h2 class="fw-bold">What Reviewers Should Know</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card project-card h-100">
+              <div class="card-body">
+                <h3 class="h5 fw-bold">Users</h3>
+                <p class="text-muted mb-0">
+                  Boss, customer, and driver roles with separate workflows and dashboard access.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card project-card h-100">
+              <div class="card-body">
+                <h3 class="h5 fw-bold">Core Workflow</h3>
+                <p class="text-muted mb-0">
+                  Customer creates order, boss assigns driver and truck, driver updates delivery progress.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card project-card h-100">
+              <div class="card-body">
+                <h3 class="h5 fw-bold">Decision Support</h3>
+                <p class="text-muted mb-0">
+                  Rule-based driver recommendation supports dispatch assignment decisions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-lg-7">
+          <h2 class="h4 fw-bold mb-1">TruckFlow Case Study</h2>
+          <p class="text-muted mb-0">
+            Short project overview. Technical details and implementation notes are separated into the report.
+          </p>
+        </div>
+
+        <div class="col-lg-5 text-lg-end">
+          <a href="../index.html#projects" class="btn btn-outline-dark btn-sm">Projects</a>
+          <a href="report.html" class="btn btn-outline-dark btn-sm">Report</a>
+          <a href="https://github.com/bryanhandojo/TruckFlow" target="_blank" class="btn btn-dark btn-sm">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+</body>
+</html>
